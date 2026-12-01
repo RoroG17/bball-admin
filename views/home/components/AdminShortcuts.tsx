@@ -1,13 +1,14 @@
-import { ArrowRightIcon } from "@/components/ui/icons/ArrowRightIcon";
 import { CalendarIcon } from "@/components/ui/icons/CalendarIcon";
-import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { animationDelay } from "@/lib/animationDelay";
 import { formatGameDateShort } from "@/lib/format";
 import { getPreviousAndNextGames } from "@/repositories/GameRepository";
 
 type AdminShortcutsProps = { seasonId: number };
 
-/** Raccourci admin vers la saisie des stats du prochain match. Rien s'il n'y a pas de match à venir. */
+/**
+ * Bandeau admin : prochain match. Rien s'il n'y a pas de match à venir. Le bouton « Saisir les stats » reviendra
+ * quand la saisie live aura sa route V2 (D-G8).
+ */
 export async function AdminShortcuts({ seasonId }: AdminShortcutsProps) {
   const { next } = await getPreviousAndNextGames(seasonId);
   if (!next) return null;
@@ -28,10 +29,6 @@ export async function AdminShortcuts({ seasonId }: AdminShortcutsProps) {
           , {formatGameDateShort(next.date)}
         </span>
       </p>
-      <PrimaryButton variant="gold" href={`/game/${next.id}/stat`}>
-        Saisir les stats du match
-        <ArrowRightIcon size={18} className="btn-arrow" />
-      </PrimaryButton>
     </section>
   );
 }

@@ -156,13 +156,13 @@ test.describe("Équipe et tirs", () => {
 });
 
 test.describe("Rôles", () => {
-  test("admin : « Modifier le match » ; « Saisir les stats » seulement sans stats", async ({ page, context }) => {
+  test("admin : « Modifier le match » ; « Saisir les stats » masqué (pas de route V2, D-G8)", async ({ page, context }) => {
     await loginAs(context, "admin");
     await page.goto(GAME_URL);
     await expect(adminActions(page).getByRole("link")).toHaveText(["Modifier le match"]);
     await setGameDetailScenario("sans-stats");
     await page.reload();
-    await expect(adminActions(page).getByRole("link")).toHaveText(["Saisir les stats", "Modifier le match", "Ajouter la vidéo"]);
+    await expect(adminActions(page).getByRole("link")).toHaveText(["Modifier le match", "Ajouter la vidéo"]);
   });
 
   test("joueur : aucune action, même avec un cookie V1 « admin »", async ({ page, context }) => {
@@ -226,13 +226,13 @@ test.describe("États", () => {
     await expect(page.getByText("Les statistiques seront disponibles après le match.")).toBeVisible();
   });
 
-  test("match joué sans stats : état vide et bouton « Saisir les stats » pour l'admin", async ({ page, context }) => {
+  test("match joué sans stats : état vide, sans bouton « Saisir les stats » (pas de route V2, D-G8)", async ({ page, context }) => {
     await setGameDetailScenario("sans-stats");
     await loginAs(context, "admin");
     await page.goto(GAME_URL);
     const empty = page.getByRole("region", { name: "Statistiques du match" });
     await expect(empty).toContainText("Statistiques non saisies");
-    await expect(empty.getByRole("link", { name: "Saisir les stats" })).toHaveAttribute("href", "/game/47/stat");
+    await expect(empty.getByRole("link", { name: "Saisir les stats" })).toHaveCount(0);
     await expect(page.getByText("Vidéo non disponible pour ce match.")).toBeVisible();
   });
 

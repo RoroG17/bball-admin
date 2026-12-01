@@ -33,15 +33,26 @@ describe("getStatsAvailability", () => {
 });
 
 describe("getAdminGameActions", () => {
-  it("« Saisir les stats » seulement sans aucune ligne", () => {
-    expect(getAdminGameActions({ statLineCount: 0, video: VIDEO })).toEqual(["enterStats", "editGame"]);
-    expect(getAdminGameActions({ statLineCount: 5, video: VIDEO })).toEqual(["editGame"]);
-    expect(getAdminGameActions({ statLineCount: null, video: VIDEO })).toEqual(["editGame"]);
+  it("« Saisir les stats » seulement sans aucune ligne, si la saisie live est disponible", () => {
+    const on = { enterStatsAvailable: true };
+    expect(getAdminGameActions({ statLineCount: 0, video: VIDEO, ...on })).toEqual(["enterStats", "editGame"]);
+    expect(getAdminGameActions({ statLineCount: 5, video: VIDEO, ...on })).toEqual(["editGame"]);
+    expect(getAdminGameActions({ statLineCount: null, video: VIDEO, ...on })).toEqual(["editGame"]);
+  });
+
+  it("« Saisir les stats » masqué tant que la saisie live n'a pas de route V2 (D-G8)", () => {
+    expect(getAdminGameActions({ statLineCount: 0, video: VIDEO, enterStatsAvailable: false })).toEqual(["editGame"]);
   });
 
   it("« Ajouter la vidéo » sans vidéo valide", () => {
-    expect(getAdminGameActions({ statLineCount: 0, video: NO_VIDEO })).toEqual(["enterStats", "editGame", "addVideo"]);
-    expect(getAdminGameActions({ statLineCount: 1, video: { kind: "invalid", raw: "x" } })).toEqual(["editGame", "addVideo"]);
+    expect(getAdminGameActions({ statLineCount: 0, video: NO_VIDEO, enterStatsAvailable: true })).toEqual([
+      "enterStats",
+      "editGame",
+      "addVideo",
+    ]);
+    expect(
+      getAdminGameActions({ statLineCount: 1, video: { kind: "invalid", raw: "x" }, enterStatsAvailable: false }),
+    ).toEqual(["editGame", "addVideo"]);
   });
 });
 

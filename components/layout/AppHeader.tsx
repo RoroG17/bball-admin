@@ -17,7 +17,6 @@ const NAV_ITEMS = [
   { href: "/game", label: "Calendrier" },
   { href: "/player", label: "Joueurs" },
   { href: "/hall-of-fame", label: "Palmarès" },
-  { href: "/physical", label: "Physique" },
 ];
 
 const ADMIN_NAV_ITEM = { href: "/admin", label: "Administration" };
