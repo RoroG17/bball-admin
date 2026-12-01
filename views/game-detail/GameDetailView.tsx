@@ -23,6 +23,9 @@ type GameDetailViewProps = {
   rawGameId: string;
 };
 
+/** La saisie live n'a pas de route V2 : « Saisir les stats » reste masqué (D-G8). */
+const ENTER_STATS_AVAILABLE = false;
+
 export async function GameDetailView({ rawGameId }: GameDetailViewProps) {
   const gameId = parseGameId(rawGameId);
   if (gameId === null) notFound(); // P10 : aucun appel au back
@@ -41,7 +44,11 @@ export async function GameDetailView({ rawGameId }: GameDetailViewProps) {
   const isAdmin = session.role === "admin";
   // P1 : le rôle vient de la session serveur ; rien n'est rendu pour un joueur.
   const actions = isAdmin
-    ? getAdminGameActions({ statLineCount: await countGameStatLines(gameId), video: detail.video })
+    ? getAdminGameActions({
+        statLineCount: await countGameStatLines(gameId),
+        video: detail.video,
+        enterStatsAvailable: ENTER_STATS_AVAILABLE,
+      })
     : [];
 
   return (

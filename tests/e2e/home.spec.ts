@@ -124,18 +124,17 @@ test("pas de défilement horizontal à 400 px", async ({ page, context }) => {
 });
 
 test.describe("Raccourci admin", () => {
-  test("visible pour un admin quand un match est à venir", async ({ page, context }) => {
+  test("visible pour un admin quand un match est à venir, sans lien de saisie (pas de route V2, D-G8)", async ({ page, context }) => {
     await loginAs(context, "admin");
     await page.goto("/?saison=4");
-    const shortcut = page.getByRole("link", { name: /Saisir les stats du match/ });
-    await expect(shortcut).toBeVisible();
-    await expect(shortcut).toHaveAttribute("href", "/game/54/stat");
+    await expect(page.getByRole("region", { name: "Raccourcis" })).toContainText("Prochain match");
+    await expect(page.getByRole("link", { name: /Saisir les stats du match/ })).toHaveCount(0);
   });
 
   test("absent pour un joueur", async ({ page, context }) => {
     await loginAs(context, "player");
     await page.goto("/?saison=4");
     await expect(page.getByRole("link", { name: /^Prochain match/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Saisir les stats du match/ })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Raccourcis" })).toHaveCount(0);
   });
 });
